@@ -1,0 +1,39 @@
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.lang-switcher-icon {
+  color: #64748B;
+  margin-left: 4px;
+  margin-right: 1px;
+}
+
+.lang-switcher-btn {
+  border: none;
+  background: none;
+  color: #64748B;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-switcher-btn:hover {
+  color: #0F172A;
+}
+
+.lang-switcher-btn.active {
+  background-color: #FFFFFF;
+  color: #079455;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}

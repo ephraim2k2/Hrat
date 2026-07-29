@@ -1,0 +1,313 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MOBILE DASHBOARD — DEDICATED CSS
+   Imported by DashboardPage.jsx
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Desktop/Mobile body toggle */
+.desktop-dashboard-body { display: block; }
+.mobile-dashboard-body  { display: none; }
+
+@media (max-width: 768px) {
+  .desktop-dashboard-body { display: none !important; }
+  .mobile-dashboard-body  { display: block !important; }
+
+  /* Main content on mobile — scoped to the Dashboard page only, so it
+     doesn't zero out padding on other pages sharing .main-content */
+  .dashboard-page-main {
+    margin-left: 0 !important;
+    padding: 0 !important; /* Removed bottom padding since nav is fixed */
+    width: 100% !important;
+    min-height: 100vh;
+    background-color: #FFFFFF; /* Match reference background */
+  }
+
+  /* ─── APP HEADER ─── */
+  .mob-app-header {
+    background: #024731; /* Deep green from screenshot */
+    padding: 44px 20px 24px;
+    border-radius: 0 0 24px 24px;
+    color: #FFFFFF;
+  }
+
+  /* Top Bar (Avatar & Bell) */
+  .mob-app-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .mob-avatar-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #E5E7EB;
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .mob-avatar-circle img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .mob-bell-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .mob-bell-dot {
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 8px; height: 8px;
+    background-color: #22C55E; /* Bright green dot */
+    border-radius: 50%;
+  }
+
+  /* Greeting Area */
+  .mob-app-greeting-area {
+    margin-bottom: 24px;
+  }
+
+  .mob-app-greeting {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mob-app-subtext {
+    font-size: 14px !important;
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 400 !important;
+  }
+
+  /* Hero Stats Card */
+  .mob-app-hero-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: transparent;
+    padding: 0;
+  }
+
+  .mob-hero-stats-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mob-hero-stat-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .mob-hero-stat-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.18);
+    flex-shrink: 0;
+  }
+
+  .mob-hero-icon-bg {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .mob-hero-stat-label {
+    font-size: 11.5px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500 !important;
+  }
+
+  .mob-hero-stat-val {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    line-height: 1;
+  }
+
+  .mob-hero-report-btn {
+    border: 1px solid #FFFFFF;
+    background: transparent;
+    color: #FFFFFF;
+    padding: 11px 16px;
+    border-radius: 99px;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+  }
+
+  .mob-hero-report-btn:active {
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* ─── MAIN CONTENT AREA ─── */
+  .mob-app-content {
+    padding: 24px 20px 100px 20px; /* Space for nav */
+  }
+
+  .mob-section-title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+    margin-bottom: 16px;
+  }
+
+  /* ─── CARD STACK ─── */
+  .mob-app-card-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mob-app-card {
+    background: #F4F4F5; /* Light gray from screenshot */
+    border-radius: 16px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: none;
+  }
+
+  .mob-card-title {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+    margin-bottom: 10px;
+  }
+
+  .mob-card-line {
+    font-size: 13px !important;
+    color: #4B5563 !important;
+    margin-bottom: 6px;
+  }
+
+  .mob-line-label {
+    color: #6B7280;
+  }
+
+  /* Progress Bar */
+  .mob-card-progress-bar {
+    height: 6px;
+    background: #E5E7EB;
+    border-radius: 99px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mob-card-progress-fill {
+    height: 100%;
+    background: #22C55E; /* Green progress */
+    border-radius: 99px;
+  }
+
+  /* Status Badge */
+  .mob-card-badge-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+
+  .mob-orange-badge {
+    background: #F59E0B; /* Orange pill */
+    color: #FFFFFF;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 4px 12px;
+    border-radius: 99px;
+    text-transform: capitalize;
+  }
+
+  .mob-orange-badge.treated {
+    background: #F59E0B;
+  }
+
+  .mob-empty-state {
+    text-align: center;
+    padding: 40px 0;
+    color: #6B7280;
+    font-size: 14px;
+  }
+
+  /* ─── BOTTOM NAVIGATION BAR ─── */
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: #FFFFFF;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .mbn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #9CA3AF;
+    text-decoration: none;
+    flex: 1;
+  }
+
+  .mbn-item.mbn-active {
+    color: #024731; /* Dark green active state */
+  }
+
+  .mbn-label {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+  }
+
+  /* Center Floating Action Button */
+  .mbn-center-item {
+    position: relative;
+    top: -20px; /* Float above bar */
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .mbn-center-fab {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: #22C55E; /* Bright green */
+    display: flex; align-items: center; justify-content: center;
+    border: 4px solid #FFFFFF; /* White cutout effect */
+    box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .mbn-center-fab:active {
+    transform: scale(0.95);
+  }
+
+} /* end @media (max-width: 768px) */

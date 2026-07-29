@@ -1,0 +1,23 @@
+/* Shared modal backdrop — used by any app-wide modal rendered via createPortal
+   (e.g. MakeComplaintModal). Page-specific modals elsewhere in the app use their
+   own overlay classes (e.g. .evidence-modal-overlay); this one is for modals that
+   aren't tied to a single page. */
+
+@keyframes modalOverlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: modalOverlayFadeIn 0.2s ease;
+}
