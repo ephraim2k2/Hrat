@@ -21,3 +21,10 @@
   padding: 24px;
   animation: modalOverlayFadeIn 0.2s ease;
 }
+
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+}

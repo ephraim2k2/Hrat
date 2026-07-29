@@ -685,7 +685,7 @@ export default function DashboardPage() {
                     <div className="siri-voice-wave wave-1"></div>
                     <div className="siri-voice-wave wave-2"></div>
                   </div>
-                  <div className="blob-mic-center-icon"><Mic size={34} /></div>
+                  <div className="blob-mic-center-icon"><Mic size={22} /></div>
                 </div>
               </button>
             </div>

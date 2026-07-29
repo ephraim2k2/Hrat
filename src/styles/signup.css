@@ -1132,18 +1132,102 @@ body {
 /* ── Responsive & Dark Mode ─────────────────────────────── */
 
 @media (max-width: 768px) {
+  .wizard-form-stepper-bar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .su-header-stepper {
+    gap: 4px;
+    padding: 2px;
+  }
+
+  .su-header-step-pill {
+    padding: 4px 6px;
+  }
+
   .su-pill-label {
     display: none;
+  }
+
+  .su-step-counter-badge {
+    font-size: 11px;
+    padding: 3px 8px;
   }
 }
 
 @media (max-width: 640px) {
   .su-scope-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .victim-form-grid .su-field-group {
-    grid-column: span 6;
+  .su-scope-card {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .victim-form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .victim-form-grid .su-field-group,
+  .victim-form-grid .su-field-group.full-width,
+  .victim-form-grid .su-field-group.col-2 {
+    grid-column: span 6 !important;
+    width: 100%;
+  }
+
+  .victim-block {
+    padding: 14px 12px;
+  }
+
+  .su-substep-pills {
+    padding: 2px;
+  }
+
+  .su-pill-btn {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  .su-heading h1,
+  .su-title-dark {
+    font-size: 18px !important;
+  }
+
+  .su-subtitle {
+    font-size: 12px;
+  }
+
+  .su-step-nav {
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .su-btn-continue,
+  .su-btn-purple-pill,
+  .su-btn-light-pill {
+    min-height: 44px;
+    font-size: 13.5px;
+    padding: 10px 16px;
+    justify-content: center;
+  }
+
+  .su-input-white,
+  .su-input-blue,
+  .su-textarea-white,
+  .su-select {
+    font-size: 14px !important;
+    padding: 10px 12px;
+  }
+
+  .su-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 
