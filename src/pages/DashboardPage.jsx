@@ -884,9 +884,6 @@ export default function DashboardPage() {
                       className="mob-app-card"
                     >
                       <div className="mob-card-top-row">
-                        <div className="mob-card-icon-circle" style={{ backgroundColor: bgCol, color: icCol }}>
-                          <FileText size={20} />
-                        </div>
                         <div className="mob-card-main-info">
                           <div className="mob-card-title-row">
                             <h3 className="mob-card-title">{item.title || item.subject}</h3>

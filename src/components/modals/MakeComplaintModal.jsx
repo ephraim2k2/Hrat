@@ -86,7 +86,6 @@ export default function MakeComplaintModal({ open, onClose, prefillPhone, onStar
                 <p>Complete every step to submit a complaint on behalf of a victim.</p>
               </div>
               <div className="modal-header-actions">
-                <LanguageSwitcher />
                 <button type="button" className="wizard-modal-close" onClick={() => onClose()} aria-label="Close">
                   <X size={18} />
                 </button>

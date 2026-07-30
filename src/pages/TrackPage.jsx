@@ -41,7 +41,8 @@ import {
   ChevronRight,
   Edit3,
   FilePlus,
-  EyeOff
+  EyeOff,
+  Layers
 } from 'lucide-react';
 import '../styles/style.css';
 import MobileBottomNav from '../components/MobileBottomNav';
@@ -156,6 +157,7 @@ export default function TrackPage() {
   // Search & Filter State
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStage, setFilterStage] = useState('All');
+  const [detailSubTab, setDetailSubTab] = useState('overview'); // 'overview' | 'details' | 'evidence'
 
   // The 7 official pipeline stages
   const STAGES = [
@@ -702,17 +704,6 @@ export default function TrackPage() {
                             style={{ width: `${completionPct}%` }}
                           />
                         </div>
-                        <div className="widget-stage-dots">
-                          {STAGES.map((s, i) => (
-                            <div
-                              key={s.id}
-                              className={`widget-stage-dot ${
-                                i < stageIdx ? 'done' : i === stageIdx ? 'current' : ''
-                              }`}
-                              title={s.name}
-                            />
-                          ))}
-                        </div>
                       </div>
                     </div>
 
@@ -791,7 +782,6 @@ export default function TrackPage() {
                   <span className="detail-tracking-code">{selectedCase.id}</span>
                   <span className="category-pill">{selectedCase.category}</span>
                   <span className="status-stage-pill">
-                    <span className="status-stage-dot"></span>
                     Status: {currentStageObj.name}
                   </span>
                 </div>
@@ -807,8 +797,36 @@ export default function TrackPage() {
               </div>
             </div>
 
+            {/* Sub-Tab Navigation Bar for Mobile Detail View */}
+            <div className="detail-subtabs-nav">
+              <button
+                type="button"
+                className={`detail-subtab-btn ${detailSubTab === 'overview' ? 'active' : ''}`}
+                onClick={() => setDetailSubTab('overview')}
+              >
+                <Clock size={15} />
+                <span>Status & Timeline</span>
+              </button>
+              <button
+                type="button"
+                className={`detail-subtab-btn ${detailSubTab === 'details' ? 'active' : ''}`}
+                onClick={() => setDetailSubTab('details')}
+              >
+                <FileText size={15} />
+                <span>Case Details</span>
+              </button>
+              <button
+                type="button"
+                className={`detail-subtab-btn ${detailSubTab === 'evidence' ? 'active' : ''}`}
+                onClick={() => setDetailSubTab('evidence')}
+              >
+                <Layers size={15} />
+                <span>Evidence & History</span>
+              </button>
+            </div>
+
             {/* 7-STAGE PIPELINE STEPPER VISUALIZER */}
-            <div className="stepper-visualizer-card">
+            <div className={`stepper-visualizer-card mob-section-overview ${detailSubTab !== 'overview' ? 'mob-tab-hidden' : ''}`}>
               <div className="stepper-line-track">
                 <div
                   className="stepper-line-fill"
@@ -852,7 +870,7 @@ export default function TrackPage() {
             <div className="case-detail-content-grid">
               {/* LEFT COLUMN: Activity Timeline */}
               <div className="detail-column-left">
-                <div className="detail-section-card">
+                <div className={`detail-section-card mob-section-overview ${detailSubTab !== 'overview' ? 'mob-tab-hidden' : ''}`}>
                   <h3 className="section-card-title">Activity Timeline</h3>
 
                   <div className="activity-vertical-timeline">
@@ -889,7 +907,7 @@ export default function TrackPage() {
                 </div>
 
                 {/* Complainant Timestamped Modifications Audit Log Card */}
-                <div className="detail-section-card margin-top-card">
+                <div className={`detail-section-card margin-top-card mob-section-evidence ${detailSubTab !== 'evidence' ? 'mob-tab-hidden' : ''}`}>
                   <div className="section-header-flex">
                     <h3 className="section-card-title">Complainant Additions & Audit History</h3>
                
@@ -997,7 +1015,7 @@ export default function TrackPage() {
               {/* RIGHT COLUMN: Stacked Cards (Documents & Evidence + Case Details) */}
               <div className="detail-column-right">
                 {/* Documents & Evidence Card */}
-                <div className="detail-section-card">
+                <div className={`detail-section-card mob-section-evidence ${detailSubTab !== 'evidence' ? 'mob-tab-hidden' : ''}`}>
                   <div className="section-header-flex">
                     <h3 className="section-card-title">Documents & Evidence</h3>
                     <button type="button" className="btn-link">View all</button>
@@ -1059,7 +1077,7 @@ export default function TrackPage() {
                 </div>
 
                 {/* Case Details Card */}
-                <div className="detail-section-card">
+                <div className={`detail-section-card mob-section-details ${detailSubTab !== 'details' ? 'mob-tab-hidden' : ''}`}>
                   <h3 className="section-card-title">Case Details</h3>
 
                   <div className="case-spec-list">
@@ -1216,32 +1234,46 @@ export default function TrackPage() {
       {isEditModalOpen && editingCase && (
         <div className="evidence-modal-overlay" onClick={() => setIsEditModalOpen(false)}>
           <div className="evidence-modal-content add-details-modal-size" onClick={(e) => e.stopPropagation()}>
+            {/* Header */}
             <div className="evidence-modal-header">
-              <div className="evidence-modal-title">
-                <Edit3 size={18} className="header-edit-icon" />
+              <div className="evidence-modal-title-group">
+                <div className="modal-header-icon-circle">
+                  <Edit3 size={18} />
+                </div>
                 <div>
-                  <span>Update & Add Details</span>
-                  <span className="modal-case-subtitle"> — Case <strong>{editingCase.id}</strong></span>
+                  <div className="modal-title-flex">
+                    <span className="modal-main-title">Update Case Details</span>
+                    <span className="modal-case-badge">{editingCase.id}</span>
+                  </div>
+                  <p className="modal-sub-desc">Modify complaint information and record timestamped updates</p>
                 </div>
               </div>
               <button
                 type="button"
                 className="close-modal-btn"
                 onClick={() => setIsEditModalOpen(false)}
+                aria-label="Close modal"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
 
+            {/* Modal Body */}
             <div className="evidence-modal-body add-details-modal-body">
               <div className="edit-info-alert-banner">
-                <Clock size={15} />
+                <Clock size={16} className="alert-clock-icon" />
                 <span>All modifications are recorded with an official timestamp: <strong>{new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} • {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong></span>
               </div>
 
               {/* ── SECTION 1: GENERAL INCIDENT DETAILS ── */}
-              <div className="edit-modal-form-section margin-top-12">
-                <h4 className="edit-modal-section-title">Incident & Petition Details</h4>
+              <div className="edit-modal-card-box">
+                <div className="edit-card-title-row">
+                  <div className="edit-card-icon-pill">
+                    <FileText size={15} />
+                  </div>
+                  <h4 className="edit-card-title">Incident & Petition Details</h4>
+                </div>
+
                 <div className="form-group margin-top-12">
                   <label className="form-label">Petition Title / Subject</label>
                   <input
@@ -1280,15 +1312,18 @@ export default function TrackPage() {
               </div>
 
               {/* ── SECTION 2: CONFIDENTIALITY / ANONYMITY REQUEST ── */}
-              <div className="modal-conf-section">
-                <div className="modal-conf-section-header">
-                  <EyeOff size={15} className="modal-conf-icon" />
-                  <span>Confidentiality / Anonymity Request</span>
+              <div className="edit-modal-card-box">
+                <div className="edit-card-title-row">
+                  <div className="edit-card-icon-pill amber">
+                    <EyeOff size={15} />
+                  </div>
+                  <h4 className="edit-card-title">Confidentiality & Anonymity</h4>
                 </div>
-                <div className="modal-conf-options">
+
+                <div className="modal-conf-options margin-top-12">
                   {[
                     { value: 'none',    label: 'Standard',           desc: 'Identity shared with assigned investigator & departments.', color: 'blue' },
-                    { value: 'partial', label: 'Partial Confidentiality', desc: 'Name disclosed to assigned officer only; case reference used in all public communications.', color: 'amber' },
+                    { value: 'partial', label: 'Partial Confidentiality', desc: 'Name disclosed to assigned officer only; case reference used in public communications.', color: 'amber' },
                     { value: 'full',    label: 'Full Anonymity',     desc: 'Identity strictly protected from all parties including the respondent.', color: 'red' }
                   ].map(opt => (
                     <label
@@ -1311,9 +1346,10 @@ export default function TrackPage() {
                     </label>
                   ))}
                 </div>
+
                 {confidentialityRequest !== 'none' && (
-                  <div className="modal-conf-notice">
-                    <Shield size={13} />
+                  <div className="modal-conf-notice margin-top-12">
+                    <Shield size={14} />
                     <span>
                       {confidentialityRequest === 'partial'
                         ? 'Partial Confidentiality — your name will only be disclosed to the assigned NHRC investigator.'
@@ -1324,8 +1360,14 @@ export default function TrackPage() {
               </div>
 
               {/* ── SECTION 3: VICTIM & COMPLAINANT CONTACT ── */}
-              <div className="edit-modal-form-section margin-top-16">
-                <h4 className="edit-modal-section-title">Victim & Complainant Contact Info</h4>
+              <div className="edit-modal-card-box">
+                <div className="edit-card-title-row">
+                  <div className="edit-card-icon-pill green">
+                    <User size={15} />
+                  </div>
+                  <h4 className="edit-card-title">Victim & Complainant Contact</h4>
+                </div>
+
                 <div className="form-grid-2col margin-top-12">
                   <div className="form-group">
                     <label className="form-label">Victim / Representative Name</label>
@@ -1376,8 +1418,14 @@ export default function TrackPage() {
               </div>
 
               {/* ── SECTION 4: ALLEGED VIOLATOR / RESPONDENT ── */}
-              <div className="edit-modal-form-section margin-top-16">
-                <h4 className="edit-modal-section-title">Alleged Violator / Respondent Info</h4>
+              <div className="edit-modal-card-box">
+                <div className="edit-card-title-row">
+                  <div className="edit-card-icon-pill red">
+                    <ShieldAlert size={15} />
+                  </div>
+                  <h4 className="edit-card-title">Alleged Violator / Respondent Info</h4>
+                </div>
+
                 <div className="form-grid-2col margin-top-12">
                   <div className="form-group">
                     <label className="form-label">Respondent Agency / Individual</label>
@@ -1404,18 +1452,27 @@ export default function TrackPage() {
               </div>
 
               {/* ── SECTION 5: ADDITIONAL STATEMENT / FURTHER NOTES ── */}
-              <div className="form-group margin-top-16">
-                <label className="form-label">Additional Statement or Updates</label>
-                <textarea
-                  className="form-input text-area-large"
-                  rows={3}
-                  placeholder="Provide further facts, timeline updates, witness names, or clarifications for the lead investigator..."
-                  value={additionalNoteInput}
-                  onChange={(e) => setAdditionalNoteInput(e.target.value)}
-                ></textarea>
+              <div className="edit-modal-card-box">
+                <div className="edit-card-title-row">
+                  <div className="edit-card-icon-pill blue">
+                    <Clock size={15} />
+                  </div>
+                  <h4 className="edit-card-title">Additional Statement or Updates</h4>
+                </div>
+
+                <div className="form-group margin-top-12">
+                  <textarea
+                    className="form-input text-area-large"
+                    rows={3}
+                    placeholder="Provide further facts, timeline updates, witness names, or clarifications for the lead investigator..."
+                    value={additionalNoteInput}
+                    onChange={(e) => setAdditionalNoteInput(e.target.value)}
+                  ></textarea>
+                </div>
               </div>
             </div>
 
+            {/* Footer */}
             <div className="evidence-modal-footer flex-space">
               <button
                 type="button"
@@ -1430,7 +1487,7 @@ export default function TrackPage() {
                 onClick={handleSaveEditComplaint}
               >
                 <CheckCircle2 size={16} />
-                <span>Record & Timestamp Addition</span>
+                <span>Save Case Updates & Timestamp</span>
               </button>
             </div>
           </div>
