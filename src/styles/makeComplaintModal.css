@@ -135,3 +135,573 @@
     border-radius: 0 !important;
   }
 }
+
+/* ==========================================================================
+   MAKE A COMPLAINT CHOICE MODAL (IMAGE 1) & 5-STEP FLOW STYLES (IMAGES 2-5)
+   ========================================================================== */
+
+.choice-modal-container {
+  width: 580px !important;
+  max-width: 94vw !important;
+}
+
+.make-complaint-choice-wrapper {
+  padding: 0;
+}
+
+.choice-header {
+  border-bottom: 1px solid #F2F4F7;
+  padding: 16px 20px;
+}
+
+.choice-modal-title {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #101828 !important;
+}
+
+.choice-modal-body {
+  padding: 24px 24px 32px;
+  text-align: left;
+}
+
+.choice-subtitle {
+  font-size: 14.5px;
+  color: #475467;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.choice-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.choice-card {
+  border: 1px solid #EAECF0;
+  border-radius: 16px;
+  padding: 24px 20px;
+  cursor: pointer;
+  background-color: #FFFFFF;
+  text-align: left;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.choice-card:hover {
+  border-color: #079455;
+  box-shadow: 0 8px 24px rgba(7, 148, 85, 0.1);
+  transform: translateY(-2px);
+}
+
+.choice-card-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #ECFDF5;
+  color: #079455;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.choice-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #101828;
+  margin-bottom: 6px;
+}
+
+.choice-card-desc {
+  font-size: 13px;
+  color: #667085;
+  line-height: 1.45;
+}
+
+/* 5-Step Stepper Bar (Images 2-5) */
+.stepper-5step-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: 16px 20px 28px;
+  padding: 0 10px;
+}
+
+.stepper-5step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.stepper-5step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #F2F4F7;
+  color: #667085;
+  font-size: 13.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  transition: all 0.2s ease;
+}
+
+.stepper-5step-item.active .stepper-5step-circle {
+  background-color: #079455;
+  color: #FFFFFF;
+  border-color: #079455;
+  box-shadow: 0 0 0 4px rgba(7, 148, 85, 0.15);
+}
+
+.stepper-5step-item.completed .stepper-5step-circle {
+  background-color: #079455;
+  color: #FFFFFF;
+  border-color: #079455;
+}
+
+.stepper-5step-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #667085;
+}
+
+.stepper-5step-item.active .stepper-5step-label {
+  color: #101828;
+  font-weight: 700;
+}
+
+.stepper-5step-line-bg {
+  position: absolute;
+  top: 17px;
+  left: 30px;
+  right: 30px;
+  height: 3px;
+  background-color: #EAECF0;
+  z-index: 1;
+}
+
+.stepper-5step-line-fill {
+  height: 100%;
+  background-color: #079455;
+  transition: width 0.3s ease;
+}
+
+/* Category Grid (Image 2) */
+.step-tag-green {
+  font-size: 11px;
+  font-weight: 800;
+  color: #079455;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.step-main-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #101828;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.step-main-subtitle {
+  font-size: 13.5px;
+  color: #667085;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.category-9grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cat-card-item {
+  border: 1px solid #EAECF0;
+  border-radius: 14px;
+  padding: 20px 14px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #FFFFFF;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.cat-card-item:hover {
+  border-color: #079455;
+  transform: translateY(-1px);
+}
+
+.cat-card-item.selected {
+  background-color: #079455 !important;
+  border-color: #079455 !important;
+  color: #FFFFFF !important;
+}
+
+.cat-card-item.selected .cat-card-title {
+  color: #FFFFFF !important;
+}
+
+.cat-card-item.selected .cat-card-icon-box {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+.cat-card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: #079455;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-card-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #ECFDF5;
+  color: #079455;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #101828;
+  line-height: 1.3;
+}
+
+/* Inputs with Icons (Images 3, 4, 5) */
+.input-with-icon-left {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-with-icon-left input {
+  padding-left: 40px !important;
+}
+
+.input-left-icon {
+  position: absolute;
+  left: 12px;
+  color: #98A2B3;
+  pointer-events: none;
+}
+
+.input-with-icon-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-with-icon-right input {
+  padding-right: 40px !important;
+}
+
+.input-right-icon {
+  position: absolute;
+  right: 12px;
+  color: #98A2B3;
+  pointer-events: none;
+}
+
+/* Option Choice Cards (Myself vs Someone else in Image 4) */
+.option-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.option-choice-card {
+  border: 1px solid #EAECF0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #FFFFFF;
+  position: relative;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.option-choice-card.selected {
+  background-color: #079455 !important;
+  border-color: #079455 !important;
+  color: #FFFFFF !important;
+}
+
+.option-choice-card.selected .option-choice-title {
+  color: #FFFFFF !important;
+}
+
+.option-choice-card.selected .option-choice-icon-box {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+.option-choice-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: #ECFDF5;
+  color: #079455;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.option-choice-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #101828;
+}
+
+/* Pill Buttons for Gender (Image 4) */
+.gender-pill-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gender-pill-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #EAECF0;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #344054;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.gender-pill-btn.selected {
+  background-color: #079455 !important;
+  border-color: #079455 !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+}
+
+/* Footer Action Buttons */
+.modal-step-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid #F2F4F7;
+}
+
+.btn-back-pill {
+  padding: 10px 24px;
+  border: 1px solid #D0D5DD;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-back-pill:hover {
+  background-color: #F9FAFB;
+}
+
+.btn-continue-pill {
+  padding: 11px 28px;
+  border: none;
+  border-radius: 8px;
+  background-color: #079455;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  transition: all 0.2s ease;
+}
+
+.btn-continue-pill:hover {
+  background-color: #067A46;
+}
+
+@media (max-width: 640px) {
+  .choice-cards-grid,
+  .option-choice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE OVERHAUL (< 768px & < 480px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end !important;
+  }
+
+  .wizard-modal-container,
+  .choice-modal-container {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: auto !important;
+    max-height: 92vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .wizard-modal-header {
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    background-color: #FFFFFF;
+    z-index: 30;
+    border-bottom: 1px solid #EAECF0;
+  }
+
+  .wizard-modal-body {
+    padding: 16px 16px 20px 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .choice-modal-body {
+    padding: 16px 16px 28px 16px;
+  }
+
+  .stepper-5step-container {
+    margin: 10px 0 20px;
+    padding: 0 4px;
+  }
+
+  .stepper-5step-circle {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .stepper-5step-label {
+    font-size: 10.5px;
+  }
+
+  .step-main-title {
+    font-size: 20px;
+  }
+
+  .step-main-subtitle {
+    font-size: 12.5px;
+    margin-bottom: 16px;
+  }
+
+  .category-9grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .cat-card-item {
+    padding: 14px 8px;
+    gap: 8px;
+  }
+
+  .cat-card-icon-box {
+    width: 38px;
+    height: 38px;
+  }
+
+  .cat-card-title {
+    font-size: 12px;
+  }
+
+  .modal-step-footer {
+    position: sticky;
+    bottom: 0;
+    background: #FFFFFF;
+    padding: 12px 0 6px 0;
+    margin-top: 20px;
+    z-index: 20;
+    border-top: 1px solid #EAECF0;
+  }
+
+  .btn-back-pill,
+  .btn-continue-pill {
+    min-height: 44px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wizard-modal-container,
+  .choice-modal-container {
+    max-height: 96vh !important;
+    border-radius: 20px 20px 0 0 !important;
+  }
+
+  .choice-cards-grid,
+  .option-choice-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stepper-5step-label {
+    display: none;
+  }
+
+  .gender-pill-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gender-pill-btn {
+    width: 100%;
+  }
+
+  /* Prevent auto zoom on iOS Safari */
+  .su-input-white,
+  .su-input-blue,
+  .su-textarea-white,
+  .su-select {
+    font-size: 16px !important;
+  }
+}

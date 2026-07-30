@@ -54,8 +54,8 @@ export default function ProfilePage() {
       console.error(e);
     }
     return {
-      fullName: 'Alicia Keys',
-      email: 'alicia@example.com',
+      fullName: 'Banks',
+      email: 'banks@example.com',
       phone: '+234 803 123 4567',
       nin: 'NIN-94820194820',
       address: 'Plot 14, Ahmadu Bello Way, Maitama',
@@ -240,7 +240,7 @@ export default function ProfilePage() {
 
           <div className="profile-card" onClick={() => setShowProfileMenu(!showProfileMenu)} title="User Profile">
             <div className="avatar-container">
-              <img src="/alicia.png" alt="Alicia Keys" className="profile-avatar" />
+              <img src="/alicia.png" alt="Banks" className="profile-avatar" />
               <span className="status-indicator"></span>
             </div>
             <div className="profile-info">
@@ -273,7 +273,7 @@ export default function ProfilePage() {
         <div className="profile-hero-card">
           <div className="profile-hero-content">
             <div className="profile-avatar-large-container">
-              <img src="/alicia.png" alt="Alicia Keys" className="profile-avatar-large" />
+              <img src="/alicia.png" alt="Banks" className="profile-avatar-large" />
               <button type="button" className="avatar-edit-badge" title="Upload new photo">
                 <Camera size={14} />
               </button>

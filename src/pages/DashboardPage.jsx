@@ -42,7 +42,8 @@ import {
   Eye,
   EyeOff,
   Bell,
-  AlertCircle
+  AlertCircle,
+  FilePlus
 } from 'lucide-react';
 import '../styles/style.css';
 import '../styles/mobile-dashboard.css';
@@ -152,8 +153,8 @@ export default function DashboardPage() {
   // Complete Make-a-Complaint Auto-Filled Form State
   const [reportForm, setReportForm] = useState({
     scope: 'single',
-    victimName: 'Alicia Keys',
-    victimEmail: 'alicia@example.com',
+    victimName: 'Banks',
+    victimEmail: 'banks@example.com',
     victimPhone: '+234 802 345 6789',
     victimGender: 'female',
     victimAddress: 'Plot 14, Victoria Island, Lagos',
@@ -334,12 +335,12 @@ export default function DashboardPage() {
   const parseTranscriptLocally = (transcript) => {
     const text = transcript || "";
     const lower = text.toLowerCase();
-    let victimName = "Alicia Keys";
+    let victimName = "Banks";
     const nameMatch = text.match(/(?:my name is|i am|victim is|reporter is)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)/i);
     if (nameMatch && nameMatch[1]) {
       victimName = nameMatch[1].trim();
     }
-    let victimEmail = "alicia@example.com";
+    let victimEmail = "banks@example.com";
     const emailMatch = text.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/);
     if (emailMatch) {
       victimEmail = emailMatch[1];
@@ -498,6 +499,7 @@ export default function DashboardPage() {
       {/* MAKE A COMPLAINT MODAL */}
       <MakeComplaintModal
         open={isMakeComplaintModalOpen}
+        onStartVoice={handleOpenVoiceReport}
         onClose={(newCase) => {
           setIsMakeComplaintModalOpen(false);
           if (newCase && newCase.id) {
@@ -626,12 +628,12 @@ export default function DashboardPage() {
 
           <Link to="/profile" className="profile-card" title="User Profile">
             <div className="avatar-container">
-              <img src="/alicia.png" alt="Alicia Keys" className="profile-avatar" />
+              <img src="/alicia.png" alt="Banks" className="profile-avatar" />
               <span className="status-indicator"></span>
             </div>
             <div className="profile-info">
-              <span className="profile-name">Alicia Keys</span>
-              <span className="profile-email">alicia@example.com</span>
+              <span className="profile-name">Banks</span>
+              <span className="profile-email">banks@example.com</span>
             </div>
           </Link>
 
@@ -674,18 +676,13 @@ export default function DashboardPage() {
           <div className="hero-banner-card">
             <div className="hero-banner-main">
               <div className="hero-banner-content">
-                <h2 className="hero-banner-title">{getGreeting()}, Alicia.</h2>
+                <h2 className="hero-banner-title">{getGreeting()}, Banks.</h2>
                 <p className="hero-banner-subtitle situation-report">
                   You have {totalCount} complaint{totalCount === 1 ? '' : 's'} on file — {pendingCount} actively under review and {resolvedCount} resolved.
                 </p>
               </div>
               <button type="button" className="ai-orb-btn" onClick={handleOpenVoiceReport} title="Click to file a voice complaint" aria-label="Open AI Voice Quick Report">
                 <div className="listening-visualizer">
-                  <div className="siri-talking-liquid-blob">
-                    <div className="siri-voice-wave wave-1"></div>
-                    <div className="siri-voice-wave wave-2"></div>
-                  </div>
-                  <div className="blob-mic-center-icon"><Mic size={22} /></div>
                 </div>
               </button>
             </div>
@@ -807,17 +804,17 @@ export default function DashboardPage() {
         <div className="mobile-dashboard-body">
           <div className="mob-app-header">
             <div className="mob-app-topbar">
-              <div className="mob-avatar-circle">
-                <User size={24} color="#9CA3AF" />
-              </div>
+              <Link to="/profile" className="mob-avatar-circle" title="View Profile">
+                <img src="/alicia.png" alt="Banks" className="mob-avatar-img" />
+              </Link>
               <button type="button" className="mob-bell-btn" aria-label="Notifications">
-                <Bell size={22} color="#FFFFFF" />
+                <Bell size={20} color="#FFFFFF" />
                 <span className="mob-bell-dot" />
               </button>
             </div>
 
             <div className="mob-app-greeting-area">
-              <h1 className="mob-app-greeting">Hello, Susan 👋🏾</h1>
+              <h1 className="mob-app-greeting">Hello, Banks 👋</h1>
               <p className="mob-app-subtext">Do not allow any evil go unreported</p>
             </div>
 
@@ -825,46 +822,59 @@ export default function DashboardPage() {
               <div className="mob-hero-stats-grid">
                 <div className="mob-hero-stat-block">
                   <div className="mob-hero-icon-bg">
-                    <AlertCircle size={16} color="#FFFFFF" />
+                    <AlertCircle size={18} color="#34D399" />
                   </div>
-                  <span className="mob-hero-stat-val">{totalCount || 6}</span>
+                  <span className="mob-hero-stat-val">{totalCount || 59}</span>
                   <span className="mob-hero-stat-label">Total</span>
                 </div>
                 <div className="mob-hero-stat-divider"></div>
                 <div className="mob-hero-stat-block">
                   <div className="mob-hero-icon-bg">
-                    <ShieldCheck size={16} color="#FFFFFF" />
+                    <ShieldCheck size={18} color="#34D399" />
                   </div>
-                  <span className="mob-hero-stat-val">{resolvedCount}</span>
+                  <span className="mob-hero-stat-val">{resolvedCount || 3}</span>
                   <span className="mob-hero-stat-label">Resolved</span>
                 </div>
                 <div className="mob-hero-stat-divider"></div>
                 <div className="mob-hero-stat-block">
                   <div className="mob-hero-icon-bg">
-                    <Clock size={16} color="#FFFFFF" />
+                    <Clock size={18} color="#34D399" />
                   </div>
-                  <span className="mob-hero-stat-val">{pendingCount}</span>
+                  <span className="mob-hero-stat-val">{pendingCount || 56}</span>
                   <span className="mob-hero-stat-label">Pending</span>
                 </div>
               </div>
+
               <button
                 type="button"
                 className="mob-hero-report-btn"
                 onClick={() => setIsMakeComplaintModalOpen(true)}
               >
-                Report a Case
+                <FilePlus size={18} />
+                <span>Report a Case</span>
+                <ChevronRight size={18} />
               </button>
             </div>
           </div>
 
           <div className="mob-app-content">
-            <h2 className="mob-section-title">Recent Complaints</h2>
+            <div className="mob-section-header">
+              <h2 className="mob-section-title">Recent Complaints</h2>
+              <Link to="/track" className="mob-view-all-link">
+                <span>View all</span>
+                <ChevronRight size={16} />
+              </Link>
+            </div>
 
             <div className="mob-app-card-stack">
               {complaintsList && complaintsList.length > 0 ? (
                 complaintsList.map((item, idx) => {
-                  const currentIdx = item.currentStageIndex !== undefined ? item.currentStageIndex : (item.status === 'Resolved' ? 6 : 3);
+                  const currentIdx = item.currentStageIndex !== undefined ? item.currentStageIndex : (item.status === 'Resolved' ? 6 : 1);
                   const percent = item.status === 'Resolved' ? 100 : Math.round(((currentIdx + 1) / 7) * 100);
+                  const pastelColors = ['#F3E8FF', '#E0E7FF', '#ECFDF5'];
+                  const iconColors = ['#9333EA', '#4F46E5', '#059669'];
+                  const bgCol = pastelColors[idx % 3];
+                  const icCol = iconColors[idx % 3];
 
                   return (
                     <Link
@@ -873,25 +883,35 @@ export default function DashboardPage() {
                       state={{ selectedCaseId: item.id, viewMode: 'detail' }}
                       className="mob-app-card"
                     >
-                      <h3 className="mob-card-title">{item.title || item.subject}</h3>
-                      <p className="mob-card-line">
-                        <span className="mob-line-label">Victim:</span> {item.victimName || item.complainant || 'Ephraim Ogunlade'}
-                      </p>
-                      <p className="mob-card-line">
-                        <span className="mob-line-label">Alleged Violator:</span> {item.violatorName || item.agency || 'Ephraim Ogunlade'}
-                      </p>
-
-                      <div className="mob-card-progress-bar">
-                        <div
-                          className="mob-card-progress-fill"
-                          style={{ width: `${percent}%` }}
-                        />
+                      <div className="mob-card-top-row">
+                        <div className="mob-card-icon-circle" style={{ backgroundColor: bgCol, color: icCol }}>
+                          <FileText size={20} />
+                        </div>
+                        <div className="mob-card-main-info">
+                          <div className="mob-card-title-row">
+                            <h3 className="mob-card-title">{item.title || item.subject}</h3>
+                            <span className="mob-orange-badge">
+                              {item.status === 'Resolved' ? 'Resolved' : 'Under Investigation'}
+                            </span>
+                          </div>
+                          <p className="mob-card-line">
+                            <span className="mob-line-label">Victim:</span> {item.victimName || item.complainant || 'Banks'}
+                          </p>
+                          <p className="mob-card-line">
+                            <span className="mob-line-label">Alleged Violator:</span> {item.violatorName || item.agency || 'Alleged Respondent'}
+                          </p>
+                        </div>
+                        <ChevronRight size={18} className="mob-card-arrow" />
                       </div>
 
-                      <div className="mob-card-badge-wrap">
-                        <span className={`mob-orange-badge ${item.status === 'Resolved' ? 'treated' : 'new'}`}>
-                          {item.status === 'Resolved' ? 'Treated' : (item.status || 'New')}
-                        </span>
+                      <div className="mob-card-bottom-progress">
+                        <div className="mob-card-progress-bar">
+                          <div
+                            className="mob-card-progress-fill"
+                            style={{ width: `${percent}%` }}
+                          />
+                        </div>
+                        <span className="mob-pct-text">{percent}%</span>
                       </div>
                     </Link>
                   );

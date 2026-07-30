@@ -182,8 +182,8 @@ export default function TrackPage() {
             dateFiled: item.date || 'Jul 26, 2026',
             currentStageIndex: item.currentStageIndex !== undefined ? item.currentStageIndex : 0,
             victim: {
-              name: item.victimName || item.victim?.name || 'Alicia Keys',
-              email: item.victimEmail || item.victim?.email || 'alicia@example.com',
+              name: item.victimName || item.victim?.name || 'Banks',
+              email: item.victimEmail || item.victim?.email || 'banks@example.com',
               phone: item.victimPhone || item.victim?.phone || '+234 802 345 6789',
               address: item.victimAddress || item.victim?.address || 'Lagos, Nigeria'
             },
@@ -292,7 +292,7 @@ export default function TrackPage() {
     const newModRecord = {
       id: `mod-${Date.now()}`,
       timestamp: timestampStr,
-      author: 'Complainant (Alicia Keys)',
+      author: 'Complainant (Banks)',
       statement: additionalNoteInput.trim() ? additionalNoteInput.trim() : null,
       updatedTitle: hasTitleChanged ? editTitle.trim() : null,
       updatedCategory: hasCategoryChanged ? editCategory : null,
@@ -574,12 +574,12 @@ export default function TrackPage() {
 
           <div className="profile-card" onClick={() => setShowProfileMenu(!showProfileMenu)}>
             <div className="avatar-container">
-              <img src="/alicia.png" alt="Alicia Keys" className="profile-avatar" />
+              <img src="/alicia.png" alt="Banks" className="profile-avatar" />
               <span className="status-indicator"></span>
             </div>
             <div className="profile-info">
-              <span className="profile-name">Alicia Keys</span>
-              <span className="profile-email">alicia@example.com</span>
+              <span className="profile-name">Banks</span>
+              <span className="profile-email">banks@example.com</span>
             </div>
           </div>
           <button type="button" className="settings-btn" onClick={() => setShowProfileMenu(!showProfileMenu)}>
