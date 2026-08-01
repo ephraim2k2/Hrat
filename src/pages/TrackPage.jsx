@@ -665,7 +665,6 @@ export default function TrackPage() {
                       <div className="widget-card-header">
                         <div className="widget-id-tags">
                           <span className="widget-tracking-code">{item.id}</span>
-                          <span className="widget-category-pill">{item.category}</span>
                         </div>
                         {item.isWithdrawn && (
                           <span className="withdrawn-tag">Withdrawn</span>
@@ -820,7 +819,7 @@ export default function TrackPage() {
                 onClick={() => setDetailSubTab('evidence')}
               >
                 <Layers size={15} />
-                <span>Evidence & History</span>
+                <span>Evidence </span>
               </button>
             </div>
 

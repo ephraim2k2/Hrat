@@ -264,7 +264,7 @@ export default function ProfilePage() {
       <main className={`main-content ${isSidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
         <header className="content-header">
           <div className="header-title-area">
-            <h1>Account & Profile Settings</h1>
+            <h1>Profile Settings</h1>
             <p>Manage your identity, security preferences, and notification channels.</p>
           </div>
         </header>
