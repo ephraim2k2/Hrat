@@ -198,14 +198,14 @@ export default function ProfilePage() {
           <div className="sidebar-divider"></div>
 
           {/* Individual Nav Items */}
-          <Link to="/complaint" className="nav-item" title="Contact Support" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/contact" className="nav-item" title="Contact Support" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <Headphones size={19} />
               <span>Contact Support</span>
             </div>
           </Link>
 
-          <Link to="/complaint" className="nav-item" title="Make a Donation" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/donation" className="nav-item" title="Make a Donation" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <Heart size={19} />
               <span>Make a Donation</span>
@@ -298,22 +298,22 @@ export default function ProfilePage() {
 
           <div className="profile-stats-grid">
             <div className="stat-box">
-              <span className="stat-value">3</span>
+              <span className="stat-value">10</span>
               <span className="stat-label">Total Filed</span>
             </div>
             <div className="stat-box active">
-              <span className="stat-value green">1</span>
-              <span className="stat-label">Active Case</span>
+              <span className="stat-value green">5</span>
+              <span className="stat-label">Active Cases</span>
             </div>
             <div className="stat-box">
-              <span className="stat-value">2</span>
+              <span className="stat-value">5</span>
               <span className="stat-label">Resolved</span>
             </div>
           </div>
         </div>
 
         {/* Profile Tabs Navigation - Uniform System Pill Tabs */}
-        <div className="filter-tabs-pill profile-tabs-pill">
+        <div className="profile-tabs-pill">
           <button
             type="button"
             className={`tab-btn ${activeTab === 'personal' ? 'active' : ''}`}

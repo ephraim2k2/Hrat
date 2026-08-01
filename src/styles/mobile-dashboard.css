@@ -16,7 +16,7 @@
     padding: 0 !important;
     width: 100% !important;
     min-height: 100vh;
-    background-color: #FAFAFB;
+    background-color: var(--bg-color);
   }
 
   /* ─── APP HEADER ─── */
@@ -194,7 +194,7 @@
   .mob-section-title {
     font-size: 18px !important;
     font-weight: 800 !important;
-    color: #101828 !important;
+    color: var(--text-primary) !important;
     margin-bottom: 0;
   }
 
@@ -216,8 +216,8 @@
   }
 
   .mob-app-card {
-    background: #FFFFFF;
-    border: 1px solid #EAECF0;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 18px;
     padding: 16px 18px;
     text-decoration: none;
@@ -255,7 +255,7 @@
   .mob-card-title {
     font-size: 15px !important;
     font-weight: 800 !important;
-    color: #101828 !important;
+    color: var(--text-primary) !important;
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -264,7 +264,7 @@
 
   .mob-card-line {
     font-size: 13px !important;
-    color: #475467 !important;
+    color: var(--text-secondary) !important;
     margin: 0;
     line-height: 1.4;
     white-space: normal;
@@ -272,12 +272,12 @@
   }
 
   .mob-line-label {
-    color: #667085;
+    color: var(--text-muted);
     font-weight: 500;
   }
 
   .mob-card-arrow {
-    color: #98A2B3;
+    color: var(--text-muted);
     flex-shrink: 0;
     margin-top: 4px;
   }
@@ -302,7 +302,7 @@
 
   .mob-card-progress-bar {
     height: 6px;
-    background: #F2F4F7;
+    background: var(--active-bg);
     border-radius: 999px;
     flex: 1;
     overflow: hidden;
@@ -317,13 +317,13 @@
   .mob-pct-text {
     font-size: 11.5px;
     font-weight: 600;
-    color: #98A2B3;
+    color: var(--text-muted);
   }
 
   .mob-empty-state {
     text-align: center;
     padding: 40px 0;
-    color: #667085;
+    color: var(--text-muted);
     font-size: 14px;
   }
 }

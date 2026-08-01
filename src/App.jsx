@@ -6,6 +6,8 @@ import SignUpPage from './pages/SignUpPage';
 import ComplaintWizardPage from './pages/ComplaintWizardPage';
 import TrackPage from './pages/TrackPage';
 import ProfilePage from './pages/ProfilePage';
+import DonationPage from './pages/DonationPage';
+import ContactPage from './pages/ContactPage';
 import { I18nProvider } from './context/I18nContext';
 
 class ErrorBoundary extends React.Component {
@@ -51,6 +53,8 @@ export default function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignUpPage />} />
             <Route path="/complaint" element={<ComplaintWizardPage />} />
+            <Route path="/donation" element={<DonationPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/track" element={<TrackPage />} />
             <Route path="/profile" element={<ProfilePage />} />
           </Routes>

@@ -65,7 +65,7 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
   });
 
   // Step 5: Confidentiality
-  const [confidentialityLevel, setConfidentialityLevel] = useState('none');
+  const [confidentialityLevel, setConfidentialityLevel] = useState('standard');
   const [submitting, setSubmitting] = useState(false);
 
   // Stepper Bar Definition (5 Steps matching images)
@@ -445,7 +445,18 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
               <div className="option-choice-grid">
                 <div
                   className={`option-choice-card ${victimType === 'myself' ? 'selected' : ''}`}
-                  onClick={() => setVictimType('myself')}
+                  onClick={() => {
+                    setVictimType('myself');
+                    setVictim({
+                      firstName: 'Banks',
+                      lastName: '',
+                      phone: initialVictimPhone || '+234 803 123 4567',
+                      gender: 'Female',
+                      email: 'banks@example.com',
+                      address: 'Plot 14, Ahmadu Bello Way, Maitama, Abuja',
+                      populationType: 'general'
+                    });
+                  }}
                 >
                   <div className="option-choice-icon-box">
                     <User size={20} />
@@ -460,7 +471,18 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
 
                 <div
                   className={`option-choice-card ${victimType === 'other' ? 'selected' : ''}`}
-                  onClick={() => setVictimType('other')}
+                  onClick={() => {
+                    setVictimType('other');
+                    setVictim({
+                      firstName: '',
+                      lastName: '',
+                      phone: '',
+                      gender: '',
+                      email: '',
+                      address: '',
+                      populationType: 'general'
+                    });
+                  }}
                 >
                   <div className="option-choice-icon-box">
                     <Users size={20} />
@@ -797,24 +819,17 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
               <div className="gender-pill-group">
                 <button
                   type="button"
-                  className={`gender-pill-btn ${confidentialityLevel === 'none' ? 'selected' : ''}`}
-                  onClick={() => setConfidentialityLevel('none')}
+                  className={`gender-pill-btn ${confidentialityLevel === 'standard' || confidentialityLevel === 'none' ? 'selected' : ''}`}
+                  onClick={() => setConfidentialityLevel('standard')}
                 >
-                  Standard Filing
+                  Not Anonymous
                 </button>
                 <button
                   type="button"
-                  className={`gender-pill-btn ${confidentialityLevel === 'partial' ? 'selected' : ''}`}
-                  onClick={() => setConfidentialityLevel('partial')}
+                  className={`gender-pill-btn ${confidentialityLevel === 'anonymous' || confidentialityLevel === 'full' ? 'selected' : ''}`}
+                  onClick={() => setConfidentialityLevel('anonymous')}
                 >
-                  Partial Protection
-                </button>
-                <button
-                  type="button"
-                  className={`gender-pill-btn ${confidentialityLevel === 'full' ? 'selected' : ''}`}
-                  onClick={() => setConfidentialityLevel('full')}
-                >
-                  Full Anonymity
+                  Anonymous
                 </button>
               </div>
             </div>

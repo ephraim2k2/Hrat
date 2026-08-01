@@ -539,14 +539,14 @@ export default function TrackPage() {
 
           <div className="sidebar-divider"></div>
 
-          <Link to="/complaint" className="nav-item" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/contact" className="nav-item" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <Headphones size={19} />
               <span>Contact Support</span>
             </div>
           </Link>
 
-          <Link to="/complaint" className="nav-item" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/donation" className="nav-item" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <Heart size={19} />
               <span>Make a Donation</span>
@@ -696,7 +696,6 @@ export default function TrackPage() {
                       <div className="widget-progress-section">
                         <div className="widget-progress-labels">
                           <span className="widget-stage-name">Stage {stageIdx + 1} of 7 — {stageObj.name}</span>
-                          <span className="widget-pct">{completionPct}%</span>
                         </div>
                         <div className="widget-progress-track">
                           <div

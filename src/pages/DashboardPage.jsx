@@ -43,7 +43,8 @@ import {
   EyeOff,
   Bell,
   AlertCircle,
-  FilePlus
+  FilePlus,
+  Radar
 } from 'lucide-react';
 import '../styles/style.css';
 import '../styles/mobile-dashboard.css';
@@ -111,6 +112,38 @@ const initialComplaintsData = [
     date: 'Jun 05, 2026',
     agency: 'Media Oversight Division',
     status: 'Resolved'
+  },
+  {
+    id: 'HR-2026-0288',
+    title: 'Unlawful Police Detention & Extortion Allegation',
+    category: 'Civil & Political Rights',
+    date: 'May 22, 2026',
+    agency: 'Police Accountability Desk',
+    status: 'Pending'
+  },
+  {
+    id: 'HR-2026-0215',
+    title: 'Denial of Equal Access in Public Educational Institution',
+    category: 'Education & Child Rights',
+    date: 'May 10, 2026',
+    agency: 'Education Rights Commission',
+    status: 'Resolved'
+  },
+  {
+    id: 'HR-2026-0174',
+    title: 'Environmental Oil Spill & Community Displacement',
+    category: 'Environmental & Health Rights',
+    date: 'Apr 29, 2026',
+    agency: 'Environmental Rights Desk',
+    status: 'Pending'
+  },
+  {
+    id: 'HR-2026-0102',
+    title: 'Child Labour Violation & Minors Protection Intervention',
+    category: 'Child Rights Desk',
+    date: 'Apr 14, 2026',
+    agency: 'Vulnerable Groups Directorate',
+    status: 'Resolved'
   }
 ];
 
@@ -133,7 +166,10 @@ export default function DashboardPage() {
       const saved = localStorage.getItem('hrat_user_complaints');
       if (saved) {
         const parsed = JSON.parse(saved);
-        return [...parsed, ...initialComplaintsData];
+        if (Array.isArray(parsed)) {
+          const userOnly = parsed.filter(p => !initialComplaintsData.some(i => i.id === p.id));
+          return [...userOnly, ...initialComplaintsData];
+        }
       }
     } catch (e) { }
     return initialComplaintsData;
@@ -323,6 +359,7 @@ export default function DashboardPage() {
         office: data.office || 'NHRC General Desk',
         description: finalStatement
       });
+
     } catch (err) {
       console.warn('Failed to parse with Gemini API (using smart local NLP parser):', err);
       const extractedLocalData = parseTranscriptLocally(finalStatement);
@@ -585,21 +622,21 @@ export default function DashboardPage() {
           <div className="sidebar-divider"></div>
 
           {/* Individual Nav Items */}
-          <Link to="/complaint" className="nav-item" title="Contact Support" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/contact" className="nav-item" title="Contact Support" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <Headphones size={19} />
               <span>Contact Support</span>
             </div>
           </Link>
 
-          <Link to="/complaint" className="nav-item" title="Make a Donation" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/donation" className="nav-item" title="Make a Donation" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <Heart size={19} />
               <span>Make a Donation</span>
             </div>
           </Link>
 
-          <Link to="/complaint" className="nav-item" title="Learn about your rights" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/rights" className="nav-item" title="Learn about your rights" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <BookOpen size={19} />
               <span>Learn about your rights</span>
@@ -682,7 +719,16 @@ export default function DashboardPage() {
                 </p>
               </div>
               <button type="button" className="ai-orb-btn" onClick={handleOpenVoiceReport} title="Click to file a voice complaint" aria-label="Open AI Voice Quick Report">
-                <div className="listening-visualizer">
+                <div className="ai-orb-ring" style={{ animationDelay: '0s' }}></div>
+                <div className="ai-orb-ring" style={{ animationDelay: '2.5s' }}></div>
+                <div className="ai-orb-ring" style={{ animationDelay: '5s' }}></div>
+                
+                <div className="ai-orb-sphere">
+                  <div className="ai-orb-core-simple"></div>
+                </div>
+
+                <div className="ai-orb-icon-center-simple">
+                  <Mic size={22} color="#FFFFFF" strokeWidth={2.5} />
                 </div>
               </button>
             </div>
@@ -708,7 +754,7 @@ export default function DashboardPage() {
           {(() => {
             const mostRecentCase = complaintsList && complaintsList.length > 0 ? complaintsList[0] : null;
             if (!mostRecentCase) return null;
-            const ALL_STAGES = ["Submitted","Admissibility","Dept. Assigned","Supervisor","Investigation","Legal Opinion","Council"];
+            const ALL_STAGES = ["Submitted", "Admissibility", "Dept. Assigned", "Supervisor", "Investigation", "Legal Opinion", "Council"];
             const currentIdx = mostRecentCase.currentStageIndex !== undefined ? mostRecentCase.currentStageIndex : 4;
             const stagePercent = Math.round(((currentIdx + 1) / ALL_STAGES.length) * 100);
             const currentStageTitle = ALL_STAGES[currentIdx] || 'Under Investigation';
@@ -729,7 +775,6 @@ export default function DashboardPage() {
                       <h3 className="recent-case-title">{mostRecentCase.title || mostRecentCase.subject}</h3>
                       <p className="recent-case-meta"><span><strong>Filed:</strong> {formatDisplayDate(mostRecentCase)}</span></p>
                     </div>
-                    <div className="recent-progress-percent-box"><span className="percent-num">{stagePercent}%</span><span className="percent-label">Completed</span></div>
                   </div>
                   <div className="recent-stage-progress-wrapper">
                     <div className="recent-progress-bar-bg"><div className="recent-progress-bar-fill" style={{ width: `${stagePercent}%` }}></div></div>
@@ -824,7 +869,7 @@ export default function DashboardPage() {
                   <div className="mob-hero-icon-bg">
                     <AlertCircle size={18} color="#34D399" />
                   </div>
-                  <span className="mob-hero-stat-val">{totalCount || 59}</span>
+                  <span className="mob-hero-stat-val">{totalCount}</span>
                   <span className="mob-hero-stat-label">Total</span>
                 </div>
                 <div className="mob-hero-stat-divider"></div>
@@ -832,7 +877,7 @@ export default function DashboardPage() {
                   <div className="mob-hero-icon-bg">
                     <ShieldCheck size={18} color="#34D399" />
                   </div>
-                  <span className="mob-hero-stat-val">{resolvedCount || 3}</span>
+                  <span className="mob-hero-stat-val">{resolvedCount}</span>
                   <span className="mob-hero-stat-label">Resolved</span>
                 </div>
                 <div className="mob-hero-stat-divider"></div>
@@ -840,7 +885,7 @@ export default function DashboardPage() {
                   <div className="mob-hero-icon-bg">
                     <Clock size={18} color="#34D399" />
                   </div>
-                  <span className="mob-hero-stat-val">{pendingCount || 56}</span>
+                  <span className="mob-hero-stat-val">{pendingCount}</span>
                   <span className="mob-hero-stat-label">Pending</span>
                 </div>
               </div>
@@ -908,7 +953,6 @@ export default function DashboardPage() {
                             style={{ width: `${percent}%` }}
                           />
                         </div>
-                        <span className="mob-pct-text">{percent}%</span>
                       </div>
                     </Link>
                   );

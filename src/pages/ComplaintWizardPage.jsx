@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Shield, X } from 'lucide-react';
 import ComplaintWizardForm from '../components/forms/ComplaintWizardForm';
+import MobileBottomNav from '../components/MobileBottomNav';
 import '../styles/signup.css';
 
 export default function ComplaintWizardPage() {
@@ -25,6 +26,7 @@ export default function ComplaintWizardPage() {
       </header>
 
       <ComplaintWizardForm onComplete={() => navigate('/')} />
+      <MobileBottomNav />
     </div>
   );
 }
