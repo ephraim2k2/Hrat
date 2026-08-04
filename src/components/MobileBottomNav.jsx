@@ -12,7 +12,7 @@ export default function MobileBottomNav() {
   const pathname = location.pathname;
 
   const isActive = (path) => {
-    if (path === '/') return pathname === '/';
+    if (path === '/dashboard') return pathname === '/dashboard' || pathname === '/';
     return pathname.startsWith(path);
   };
 
@@ -20,13 +20,13 @@ export default function MobileBottomNav() {
     <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
       {/* Home */}
       <Link
-        to="/"
-        className={`mbn-item ${isActive('/') ? 'mbn-active' : ''}`}
+        to="/dashboard"
+        className={`mbn-item ${isActive('/dashboard') ? 'mbn-active' : ''}`}
         aria-label="Home"
       >
         <span className="mbn-icon-wrap">
-          <Home size={20} strokeWidth={isActive('/') ? 2.5 : 1.8} />
-          {isActive('/') && <span className="mbn-active-dot" />}
+          <Home size={20} strokeWidth={isActive('/dashboard') ? 2.5 : 1.8} />
+          {isActive('/dashboard') && <span className="mbn-active-dot" />}
         </span>
         <span className="mbn-label">Home</span>
       </Link>

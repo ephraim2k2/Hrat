@@ -545,7 +545,7 @@ body {
 .victim-form-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 10px 14px;
+  gap: 16px;
 }
 
 .victim-form-grid.animated {
@@ -566,10 +566,10 @@ body {
 
 .su-label-dark {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: #334155;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .su-req-red {

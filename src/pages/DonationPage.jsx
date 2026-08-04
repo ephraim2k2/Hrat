@@ -79,7 +79,7 @@ export default function DonationPage() {
       {/* ─── SIDEBAR NAVIGATION (Desktop) ─── */}
       <aside className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
         <div className="sidebar-header">
-          <Link to="/" className="logo-container" title="HRAT Portal Home">
+          <Link to="/dashboard" className="logo-container" title="HRAT Portal Home">
             <img
               src={isSidebarCollapsed ? "/hrat_collapsed_logo.png" : "/hrat_nhrc_logo.png"}
               alt="HRAT Logo"
@@ -99,7 +99,7 @@ export default function DonationPage() {
         </div>
 
         <nav className="nav-section">
-          <Link to="/" className="nav-item" title="Home" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/dashboard" className="nav-item" title="Home" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <Home size={19} />
               <span>Home</span>
@@ -137,12 +137,19 @@ export default function DonationPage() {
             <span className="dot"></span>
           </Link>
 
-          <Link to="/complaint" className="nav-item" title="Learn about your rights" onClick={() => setIsMobileMenuOpen(false)}>
+          <a
+            href="https://www.nigeriarights.gov.ng/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-item"
+            title="Learn about your rights"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             <div className="nav-item-content">
               <BookOpen size={19} />
               <span>Learn about your rights</span>
             </div>
-          </Link>
+          </a>
         </nav>
 
         <div className="sidebar-footer">

@@ -475,7 +475,7 @@ export default function TrackPage() {
     <div className="dashboard-container">
       {/* Mobile Top Header */}
       <header className="mobile-app-header">
-        <Link to="/" className="logo-container">
+        <Link to="/dashboard" className="logo-container">
           <img src="/hrat_nhrc_logo.png" alt="HRAT Logo" className="logo-icon" />
         </Link>
         <button
@@ -496,7 +496,7 @@ export default function TrackPage() {
       {/* Sidebar Navigation */}
       <aside className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''} ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
         <div className="sidebar-header">
-          <Link to="/" className="logo-container">
+          <Link to="/dashboard" className="logo-container">
             <img
               src={isSidebarCollapsed ? "/hrat_collapsed_logo.png" : "/hrat_nhrc_logo.png"}
               alt="HRAT Logo"
@@ -515,7 +515,7 @@ export default function TrackPage() {
         </div>
 
         <nav className="nav-section">
-          <Link to="/" className="nav-item" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link to="/dashboard" className="nav-item" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="nav-item-content">
               <Home size={19} />
               <span>Home</span>
@@ -553,12 +553,18 @@ export default function TrackPage() {
             </div>
           </Link>
 
-          <Link to="/complaint" className="nav-item" onClick={() => setIsMobileMenuOpen(false)}>
+          <a
+            href="https://www.nigeriarights.gov.ng/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-item"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             <div className="nav-item-content">
               <BookOpen size={19} />
-              <span>Learn about rights</span>
+              <span>Learn about your rights</span>
             </div>
-          </Link>
+          </a>
         </nav>
 
         {/* Sidebar Footer */}

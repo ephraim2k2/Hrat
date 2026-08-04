@@ -19,7 +19,11 @@ import {
   HardHat,
   Leaf,
   MoreHorizontal,
-  FileCheck
+  FileCheck,
+  UserX,
+  Plus,
+  Trash2,
+  HelpCircle
 } from 'lucide-react';
 import { useTranslation } from '../../context/I18nContext';
 import '../../styles/signup.css';
@@ -51,22 +55,36 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
     gender: 'Female',
     email: 'banks@example.com',
     address: 'Plot 14, Ahmadu Bello Way, Maitama, Abuja',
-    populationType: 'general' // 'general' | 'key'
+    populationType: 'general',
+    keyPopulationCategory: ''
   });
 
-  // Step 4: Violator
-  const [violator, setViolator] = useState({
-    firstName: '',
-    lastName: '',
-    phone: '',
-    gender: '',
-    email: '',
-    address: ''
-  });
+  // Step 4: Violator(s)
+  const [isViolatorKnown, setIsViolatorKnown] = useState('known'); // 'known' | 'unknown'
+  const [violatorsList, setViolatorsList] = useState([
+    { id: 1, firstName: '', lastName: '', phone: '', gender: '', email: '', address: '' }
+  ]);
+
+  const addViolator = () => {
+    setViolatorsList(prev => [
+      ...prev,
+      { id: Date.now(), firstName: '', lastName: '', phone: '', gender: '', email: '', address: '' }
+    ]);
+  };
+
+  const removeViolator = (id) => {
+    if (violatorsList.length <= 1) return;
+    setViolatorsList(prev => prev.filter(v => v.id !== id));
+  };
+
+  const updateViolator = (id, field, value) => {
+    setViolatorsList(prev => prev.map(v => v.id === id ? { ...v, [field]: value } : v));
+  };
 
   // Step 5: Confidentiality
   const [confidentialityLevel, setConfidentialityLevel] = useState('standard');
   const [submitting, setSubmitting] = useState(false);
+  const [submittedCase, setSubmittedCase] = useState(null);
 
   // Stepper Bar Definition (5 Steps matching images)
   const wizardSteps = [
@@ -206,9 +224,64 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
     }
 
     setTimeout(() => {
-      if (onComplete) onComplete(newCase);
-    }, 600);
+      setSubmitting(false);
+      setSubmittedCase(newCase);
+    }, 500);
   };
+
+  if (submittedCase) {
+    return (
+      <div className="animated-fade" style={{ textAlign: 'center', padding: '36px 20px 28px' }}>
+        <div
+          style={{
+            width: 72,
+            height: 72,
+            borderRadius: '50%',
+            background: '#ECFDF5',
+            color: '#079455',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            margin: '0 auto 20px',
+            border: '2px solid #A7F3D0'
+          }}
+        >
+          <CheckCircle2 size={40} />
+        </div>
+
+        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#101828', marginBottom: 8, letterSpacing: '-0.02em' }}>
+          Complaint Submitted Successfully!
+        </h2>
+
+        <p style={{ fontSize: 13.5, color: '#475467', lineHeight: 1.5, maxWidth: 440, margin: '0 auto 20px' }}>
+          Your complaint has been registered with the National Human Rights Commission. An investigation officer will review your report shortly.
+        </p>
+
+        {/* Tracking Code Badge */}
+        <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 14, padding: '14px 24px', display: 'inline-block', marginBottom: 28 }}>
+          <span style={{ fontSize: 11.5, fontWeight: 600, color: '#64748B', display: 'block', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            Tracking ID Code
+          </span>
+          <span style={{ fontSize: 20, fontWeight: 800, color: '#079455', fontFamily: 'monospace', letterSpacing: '0.06em' }}>
+            {submittedCase.id}
+          </span>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            className="btn-continue-pill"
+            style={{ padding: '14px 48px', fontSize: 15, fontWeight: 700, margin: '0 auto', display: 'inline-flex', width: 'auto', cursor: 'pointer' }}
+            onClick={() => {
+              if (onComplete) onComplete(submittedCase);
+            }}
+          >
+            Okay
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="complaint-wizard-5step-wrapper">
@@ -454,7 +527,8 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
                       gender: 'Female',
                       email: 'banks@example.com',
                       address: 'Plot 14, Ahmadu Bello Way, Maitama, Abuja',
-                      populationType: 'general'
+                      populationType: 'general',
+                      keyPopulationCategory: ''
                     });
                   }}
                 >
@@ -480,7 +554,8 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
                       gender: '',
                       email: '',
                       address: '',
-                      populationType: 'general'
+                      populationType: 'general',
+                      keyPopulationCategory: ''
                     });
                   }}
                 >
@@ -564,7 +639,7 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
                 </div>
 
                 <div style={{ width: '100%', borderTop: '1px dashed #EAECF0', margin: '10px 0 16px' }} />
-                <h4 style={{ fontSize: 15, fontWeight: 700, color: '#101828', marginBottom: 12 }}>A little more about you</h4>
+                {/* <h4 style={{ fontSize: 15, fontWeight: 700, color: '#101828', marginBottom: 12 }}>A little more about you</h4> */}
 
                 {/* Email */}
                 <div className="su-field-group full-width">
@@ -601,7 +676,7 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
                   <div className="option-choice-grid">
                     <div
                       className={`option-choice-card ${victim.populationType === 'general' ? 'selected' : ''}`}
-                      onClick={() => setVictim({ ...victim, populationType: 'general' })}
+                      onClick={() => setVictim({ ...victim, populationType: 'general', keyPopulationCategory: '' })}
                       style={{ justifyContent: 'center', textAlign: 'center' }}
                     >
                       <span className="option-choice-title">General Population</span>
@@ -625,6 +700,32 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
                       )}
                     </div>
                   </div>
+
+                  {victim.populationType === 'key' && (
+                    <div className="animated-fade" style={{ marginTop: 14 }}>
+                      <label className="su-label-dark" style={{ marginBottom: 6, display: 'block' }}>
+                        Key Population Category <span className="su-req-red">*</span>
+                      </label>
+                      <div style={{ position: 'relative', width: '100%' }}>
+                        <select
+                          className="su-input-white"
+                          value={victim.keyPopulationCategory || ''}
+                          onChange={(e) => setVictim({ ...victim, keyPopulationCategory: e.target.value })}
+                          required={victim.populationType === 'key'}
+                          style={{ borderRadius: 12, padding: '12px 14px', appearance: 'none', width: '100%', cursor: 'pointer', border: '1px solid #D0D5DD' }}
+                        >
+                          <option value="">-- Select Category --</option>
+                          <option value="Sex worker">Sex worker</option>
+                          <option value="LGBTQ+ person">LGBTQ+ person</option>
+                          <option value="Person who uses drugs">Person who uses drugs</option>
+                          <option value="Person living with HIV">Person living with HIV</option>
+                          <option value="Migrant/Refugee">Migrant/Refugee</option>
+                          <option value="Person with Disability">Person with Disability</option>
+                        </select>
+                        <ChevronDown size={18} style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#667085' }} />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -659,105 +760,210 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
           >
             <div className="step-tag-green">STEP 4 OF 5</div>
             <h2 className="step-main-title">Who is responsible?</h2>
-            <p className="step-main-subtitle">Provide details of the individual, organization, or officer responsible, if known.</p>
+            <p className="step-main-subtitle">Specify if the individual, organization, or officer responsible is known or unknown.</p>
 
-            <p style={{ fontSize: 12.5, color: '#667085', marginTop: -14, marginBottom: 20, textAlign: 'left' }}>
-              All fields below are optional except the name, share whatever you know.
-            </p>
+            {/* Known / Unknown Toggle */}
+            <div style={{ textAlign: 'left', marginBottom: 20 }}>
+              <label className="su-label-dark" style={{ fontSize: 13.5, fontWeight: 700, marginBottom: 10, display: 'block' }}>
+                Do you know who committed this violation?
+              </label>
 
-            <div className="victim-form-grid" style={{ textAlign: 'left' }}>
-              {/* First Name & Last Name */}
-              <div className="su-field-group col-2">
-                <label className="su-label-dark">
-                  First Name <span className="su-req-red">*</span>
-                </label>
-                <input
-                  type="text"
-                  className="su-input-white"
-                  placeholder="First Name"
-                  value={violator.firstName}
-                  onChange={(e) => setViolator({ ...violator, firstName: e.target.value })}
-                  required
-                  style={{ borderRadius: 12, padding: '11px 14px' }}
-                />
-              </div>
-
-              <div className="su-field-group col-2">
-                <label className="su-label-dark">
-                  Last Name <span className="su-req-red">*</span>
-                </label>
-                <input
-                  type="text"
-                  className="su-input-white"
-                  placeholder="Last Name"
-                  value={violator.lastName}
-                  onChange={(e) => setViolator({ ...violator, lastName: e.target.value })}
-                  required
-                  style={{ borderRadius: 12, padding: '11px 14px' }}
-                />
-              </div>
-
-              {/* Phone Number & Gender */}
-              <div className="su-field-group col-2">
-                <label className="su-label-dark">Phone Number (optional)</label>
-                <input
-                  type="tel"
-                  className="su-input-white"
-                  placeholder="Phone Number"
-                  value={violator.phone}
-                  onChange={(e) => setViolator({ ...violator, phone: e.target.value })}
-                  style={{ borderRadius: 12, padding: '11px 14px' }}
-                />
-              </div>
-
-              <div className="su-field-group col-2">
-                <label className="su-label-dark">Gender (optional)</label>
-                <div className="su-select-wrap">
-                  <select
-                    className="su-input-white su-select"
-                    value={violator.gender}
-                    onChange={(e) => setViolator({ ...violator, gender: e.target.value })}
-                    style={{ borderRadius: 12, padding: '11px 14px' }}
-                  >
-                    <option value="">-- Select Gender --</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Organization / Agency">Organization / Agency</option>
-                    <option value="Unknown">Unknown</option>
-                  </select>
-                  <ChevronDown className="su-select-chevron" size={15} />
+              <div className="option-choice-grid">
+                <div
+                  className={`option-choice-card ${isViolatorKnown === 'known' ? 'selected' : ''}`}
+                  onClick={() => setIsViolatorKnown('known')}
+                  style={{ justifyContent: 'center', textAlign: 'center' }}
+                >
+                  <div className="option-choice-icon-box">
+                    <User size={18} />
+                  </div>
+                  <span className="option-choice-title">Yes, Known Violator(s)</span>
+                  {isViolatorKnown === 'known' && (
+                    <div className="cat-card-badge">
+                      <Check size={11} strokeWidth={3} />
+                    </div>
+                  )}
                 </div>
-              </div>
 
-              {/* Email */}
-              <div className="su-field-group full-width">
-                <label className="su-label-dark">Email (optional)</label>
-                <input
-                  type="email"
-                  className="su-input-white"
-                  placeholder="Email address"
-                  value={violator.email}
-                  onChange={(e) => setViolator({ ...violator, email: e.target.value })}
-                  style={{ borderRadius: 12, padding: '11px 14px' }}
-                />
-              </div>
-
-              {/* Address */}
-              <div className="su-field-group full-width">
-                <label className="su-label-dark">Address (optional)</label>
-                <div className="input-with-icon-left">
-                  <MapPin className="input-left-icon" size={18} />
-                  <input
-                    type="text"
-                    className="su-input-white"
-                    placeholder="Office address, station, or landmark"
-                    value={violator.address}
-                    onChange={(e) => setViolator({ ...violator, address: e.target.value })}
-                    style={{ borderRadius: 12, padding: '11px 14px 11px 40px' }}
-                  />
+                <div
+                  className={`option-choice-card ${isViolatorKnown === 'unknown' ? 'selected' : ''}`}
+                  onClick={() => setIsViolatorKnown('unknown')}
+                  style={{ justifyContent: 'center', textAlign: 'center' }}
+                >
+                  <div className="option-choice-icon-box">
+                    <UserX size={18} />
+                  </div>
+                  <span className="option-choice-title">No, Unknown / Unidentified</span>
+                  {isViolatorKnown === 'unknown' && (
+                    <div className="cat-card-badge">
+                      <Check size={11} strokeWidth={3} />
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
+
+            {/* UNKNOWN VIOLATOR NOTICE */}
+            {isViolatorKnown === 'unknown' && (
+              <div className="animated-fade" style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 14, padding: '18px 20px', textAlign: 'left', marginBottom: 24 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#334155', fontWeight: 700, fontSize: 14, marginBottom: 6 }}>
+                  <HelpCircle size={18} color="#079455" />
+                  <span>Unknown Perpetrators Recorded</span>
+                </div>
+                <p style={{ fontSize: 13, color: '#64748B', lineHeight: 1.5, margin: 0 }}>
+                  Your complaint will be recorded against <strong>Unidentified Officers / Unknown Perpetrators</strong>. NHRC investigators will conduct preliminary field inquiries to help identify the responsible parties.
+                </p>
+              </div>
+            )}
+
+            {/* KNOWN VIOLATOR(S) FORM LIST */}
+            {isViolatorKnown === 'known' && (
+              <div className="animated-fade" style={{ textAlign: 'left' }}>
+                {violatorsList.map((vItem, index) => (
+                  <div
+                    key={vItem.id}
+                    style={{
+                      background: '#FFFFFF',
+                      border: '1px solid #EAECF0',
+                      borderRadius: 14,
+                      padding: 16,
+                      marginBottom: 16
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, paddingBottom: 10, borderBottom: '1px solid #F2F4F7' }}>
+                      <span style={{ fontSize: 13.5, fontWeight: 700, color: '#101828' }}>
+                        Violator #{index + 1}
+                      </span>
+                      {violatorsList.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => removeViolator(vItem.id)}
+                          style={{ border: 'none', background: 'transparent', color: '#EF4444', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12.5, fontWeight: 600 }}
+                        >
+                          <Trash2 size={14} />
+                          <span>Remove</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="victim-form-grid">
+                      {/* First Name & Last Name */}
+                      <div className="su-field-group col-2">
+                        <label className="su-label-dark">
+                          First Name / Agency <span className="su-req-red">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          className="su-input-white"
+                          placeholder="First Name or Organization"
+                          value={vItem.firstName}
+                          onChange={(e) => updateViolator(vItem.id, 'firstName', e.target.value)}
+                          required={isViolatorKnown === 'known'}
+                          style={{ borderRadius: 12, padding: '11px 14px' }}
+                        />
+                      </div>
+
+                      <div className="su-field-group col-2">
+                        <label className="su-label-dark">Last Name</label>
+                        <input
+                          type="text"
+                          className="su-input-white"
+                          placeholder="Last Name"
+                          value={vItem.lastName}
+                          onChange={(e) => updateViolator(vItem.id, 'lastName', e.target.value)}
+                          style={{ borderRadius: 12, padding: '11px 14px' }}
+                        />
+                      </div>
+
+                      {/* Phone & Gender */}
+                      <div className="su-field-group col-2">
+                        <label className="su-label-dark">Phone Number (optional)</label>
+                        <input
+                          type="tel"
+                          className="su-input-white"
+                          placeholder="Phone Number"
+                          value={vItem.phone}
+                          onChange={(e) => updateViolator(vItem.id, 'phone', e.target.value)}
+                          style={{ borderRadius: 12, padding: '11px 14px' }}
+                        />
+                      </div>
+
+                      <div className="su-field-group col-2">
+                        <label className="su-label-dark">Gender / Type (optional)</label>
+                        <div style={{ position: 'relative' }}>
+                          <select
+                            className="su-input-white"
+                            value={vItem.gender}
+                            onChange={(e) => updateViolator(vItem.id, 'gender', e.target.value)}
+                            style={{ borderRadius: 12, padding: '11px 14px', appearance: 'none', width: '100%' }}
+                          >
+                            <option value="">-- Select --</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Organization / Agency">Organization / Agency</option>
+                            <option value="Unknown">Unknown</option>
+                          </select>
+                          <ChevronDown size={15} style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#667085' }} />
+                        </div>
+                      </div>
+
+                      {/* Email */}
+                      <div className="su-field-group full-width">
+                        <label className="su-label-dark">Email (optional)</label>
+                        <input
+                          type="email"
+                          className="su-input-white"
+                          placeholder="Email address"
+                          value={vItem.email}
+                          onChange={(e) => updateViolator(vItem.id, 'email', e.target.value)}
+                          style={{ borderRadius: 12, padding: '11px 14px' }}
+                        />
+                      </div>
+
+                      {/* Address */}
+                      <div className="su-field-group full-width">
+                        <label className="su-label-dark">Address / Station (optional)</label>
+                        <div className="input-with-icon-left">
+                          <MapPin className="input-left-icon" size={18} />
+                          <input
+                            type="text"
+                            className="su-input-white"
+                            placeholder="Office address, station, or landmark"
+                            value={vItem.address}
+                            onChange={(e) => updateViolator(vItem.id, 'address', e.target.value)}
+                            style={{ borderRadius: 12, padding: '11px 14px 11px 40px' }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {/* ADD ANOTHER VIOLATOR BUTTON */}
+                <button
+                  type="button"
+                  onClick={addViolator}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    padding: '10px 18px',
+                    borderRadius: 12,
+                    border: '1px dashed #079455',
+                    background: '#ECFDF5',
+                    color: '#079455',
+                    fontWeight: 700,
+                    fontSize: 13,
+                    cursor: 'pointer',
+                    marginTop: 4,
+                    marginBottom: 20
+                  }}
+                >
+                  <Plus size={16} />
+                  <span>Add Another Violator</span>
+                </button>
+              </div>
+            )}
 
             <div className="modal-step-footer">
               <button
@@ -806,8 +1012,18 @@ export default function ComplaintWizardForm({ onComplete, initialVictimPhone }) 
 
               <div className="su-summary-card">
                 <h4>Respondent / Violator</h4>
-                <p><strong>{violator.firstName} {violator.lastName}</strong></p>
-                <p style={{ fontSize: 13, color: '#667085' }}>{violator.address || 'Address not specified'}</p>
+                {isViolatorKnown === 'unknown' ? (
+                  <p><strong>Unknown / Unidentified Officers</strong></p>
+                ) : (
+                  <div>
+                    {violatorsList.map((v, i) => (
+                      <div key={i} style={{ marginBottom: i < violatorsList.length - 1 ? 6 : 0 }}>
+                        <p style={{ margin: 0 }}><strong>{v.firstName} {v.lastName || ''}</strong></p>
+                        {v.address && <span style={{ fontSize: 12.5, color: '#667085' }}>{v.address}</span>}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
