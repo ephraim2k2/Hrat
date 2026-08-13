@@ -50,6 +50,8 @@ import '../styles/style.css';
 import '../styles/mobile-dashboard.css';
 import MobileBottomNav from '../components/MobileBottomNav';
 import MakeComplaintModal from '../components/modals/MakeComplaintModal';
+import ComplaintWizardForm from '../components/forms/ComplaintWizardForm';
+import ComplaintModal from '../components/modals/ComplaintModal';
 
 const initialComplaintsData = [
   {
@@ -238,10 +240,6 @@ export default function DashboardPage() {
   const handleOpenVoiceReport = (e) => {
     if (e) e.preventDefault();
     setIsVoiceModalOpen(true);
-    setVoiceStep('recording');
-    setActiveFormTab('incident');
-    setVoiceTranscript('');
-    startSpeechRecognition();
   };
 
   const startSpeechRecognition = () => {
@@ -536,16 +534,21 @@ export default function DashboardPage() {
       {/* MAKE A COMPLAINT MODAL */}
       <MakeComplaintModal
         open={isMakeComplaintModalOpen}
-        onStartVoice={handleOpenVoiceReport}
-        onClose={(newCase) => {
-          setIsMakeComplaintModalOpen(false);
-          if (newCase && newCase.id) {
-            setComplaintsList(prev => [newCase, ...prev]);
-            setToastMessage(`Complaint ${newCase.id} submitted successfully!`);
-            setTimeout(() => setToastMessage(''), 4000);
-          }
-        }}
-      />
+        onClose={() => setIsMakeComplaintModalOpen(false)}
+        title="Make a Complaint"
+        subtitle="Fill in the details below to submit a complaint."
+      >
+        <ComplaintWizardForm
+          onComplete={(newCase) => {
+            setIsMakeComplaintModalOpen(false);
+            if (newCase && newCase.id) {
+              setComplaintsList(prev => [newCase, ...prev]);
+              setToastMessage(`Complaint ${newCase.id} submitted successfully!`);
+              setTimeout(() => setToastMessage(''), 4000);
+            }
+          }}
+        />
+      </MakeComplaintModal>
 
       {/* Mobile Top App Bar */}
       <header className="mobile-app-header">
@@ -976,295 +979,62 @@ export default function DashboardPage() {
 
       </main>
 
-      {/* Voice Quick Report Modal Overlay (Follows Official Make-a-Complaint Wizard) */}
-      {isVoiceModalOpen && (
-        <div className="modal-backdrop-overlay">
-          <div className="voice-report-modal large-wizard-modal">
-            {/* Modal Header */}
-            <div className="voice-modal-header">
-              <div className="header-title">
-                <Sparkles size={20} className="header-icon-sparkle" />
-                <h3>Make a Complaint — AI Voice Autofill</h3>
-              </div>
-              <button
-                type="button"
-                className="close-modal-btn"
-                onClick={handleCloseVoiceModal}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            {/* STEP 1: Voice Recording in Progress */}
-            {voiceStep === 'recording' && (
-              <div className="voice-step-recording">
-                <div className="listening-visualizer">
-                  <div className="siri-talking-liquid-blob mini">
-                    <div className="siri-voice-wave wave-1"></div>
-                    <div className="siri-voice-wave wave-2"></div>
-                  </div>
-                </div>
-
-                <div className="voice-status-heading">
-                  <span className="live-mic-pulse"></span>
-                  <h4>Listening to your report...</h4>
-                  <p>Describe what happened. AI will automatically populate all sections of the <strong>Make a Complaint</strong> form.</p>
-                </div>
-
-                {/* Transcribed Speech Text Box */}
-                <div className="transcription-live-box">
-                  <p>{voiceTranscript || "Start speaking now... (e.g. 'I want to report an unlawful arrest at Central Police Station by Officer Johnson yesterday...')"}</p>
-                </div>
-
-                {/* Action Controls */}
-                <div className="voice-modal-actions">
-                  <button
-                    type="button"
-                    className="btn-stop-recording"
-                    onClick={stopSpeechRecognition}
-                  >
-                    <Square size={16} />
-                    <span>Stop & Autofill Complaint Form</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* STEP 2: AI Triaging & Structuring Report */}
-            {voiceStep === 'processing' && (
-              <div className="voice-step-processing">
-                <Loader2 size={42} className="ai-processing-spinner" />
-                <h4>AI Auto-Filling Complaint Form...</h4>
-                <p>Structuring Victim, Alleged Violator, Rights Category, and Incident Details across the Make a Complaint wizard.</p>
-              </div>
-            )}
-
-            {/* STEP 3: Review & Edit Pre-filled Make-a-Complaint Wizard Form */}
-            {voiceStep === 'review' && (
-              <form className="voice-step-review" onSubmit={handleSubmitVoiceReport}>
-                <div className="review-intro-alert">
-                  <CheckCircle2 size={18} />
-                  <span>AI has auto-filled your <strong>Make a Complaint</strong> form. Review and edit any field below.</span>
-                </div>
-
-                {/* Official Make a Complaint Stepper Tab Navigation */}
-                <div className="wizard-modal-stepper-tabs">
-                  <button
-                    type="button"
-                    className={`stepper-tab-btn ${activeFormTab === 'incident' ? 'active' : ''}`}
-                    onClick={() => setActiveFormTab('incident')}
-                  >
-                    <ShieldAlert size={15} />
-                    <span>1. Incident Details</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`stepper-tab-btn ${activeFormTab === 'victim' ? 'active' : ''}`}
-                    onClick={() => setActiveFormTab('victim')}
-                  >
-                    <User size={15} />
-                    <span>2. Victim Info</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`stepper-tab-btn ${activeFormTab === 'violator' ? 'active' : ''}`}
-                    onClick={() => setActiveFormTab('violator')}
-                  >
-                    <Users size={15} />
-                    <span>3. Alleged Violator</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`stepper-tab-btn ${activeFormTab === 'category' ? 'active' : ''}`}
-                    onClick={() => setActiveFormTab('category')}
-                  >
-                    <FileText size={15} />
-                    <span>4. Rights Category</span>
-                  </button>
-                </div>
-
-                {/* SECTION 1: Incident Details */}
-                {activeFormTab === 'incident' && (
-                  <div className="form-grid-modal animated-fade">
-                    <div className="form-group-modal full-width">
-                      <label>Incident Subject / Headline</label>
-                      <input
-                        type="text"
-                        value={reportForm.subject}
-                        onChange={(e) => setReportForm({ ...reportForm, subject: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group-modal">
-                      <label>Incident Date</label>
-                      <input
-                        type="date"
-                        value={reportForm.date}
-                        onChange={(e) => setReportForm({ ...reportForm, date: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group-modal">
-                      <label>Incident Location</label>
-                      <input
-                        type="text"
-                        value={reportForm.location}
-                        onChange={(e) => setReportForm({ ...reportForm, location: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group-modal full-width">
-                      <label>Assigned NHRC Office / Desk</label>
-                      <input
-                        type="text"
-                        value={reportForm.office}
-                        onChange={(e) => setReportForm({ ...reportForm, office: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group-modal full-width">
-                      <label>Detailed Incident Description (Voice Transcript)</label>
-                      <textarea
-                        rows={4}
-                        value={reportForm.description}
-                        onChange={(e) => setReportForm({ ...reportForm, description: e.target.value })}
-                        required
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* SECTION 2: Victim Info */}
-                {activeFormTab === 'victim' && (
-                  <div className="form-grid-modal animated-fade">
-                    <div className="form-group-modal">
-                      <label>Victim Full Name</label>
-                      <input
-                        type="text"
-                        value={reportForm.victimName}
-                        onChange={(e) => setReportForm({ ...reportForm, victimName: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group-modal">
-                      <label>Victim Email Address</label>
-                      <input
-                        type="email"
-                        value={reportForm.victimEmail}
-                        onChange={(e) => setReportForm({ ...reportForm, victimEmail: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group-modal">
-                      <label>Victim Phone Number</label>
-                      <input
-                        type="text"
-                        value={reportForm.victimPhone}
-                        onChange={(e) => setReportForm({ ...reportForm, victimPhone: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group-modal">
-                      <label>Gender</label>
-                      <select
-                        value={reportForm.victimGender}
-                        onChange={(e) => setReportForm({ ...reportForm, victimGender: e.target.value })}
-                      >
-                        <option value="female">Female</option>
-                        <option value="male">Male</option>
-                        <option value="other">Other / Prefer not to say</option>
-                      </select>
-                    </div>
-
-                    <div className="form-group-modal full-width">
-                      <label>Victim Residential Address</label>
-                      <input
-                        type="text"
-                        value={reportForm.victimAddress}
-                        onChange={(e) => setReportForm({ ...reportForm, victimAddress: e.target.value })}
-                        required
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* SECTION 3: Alleged Violator */}
-                {activeFormTab === 'violator' && (
-                  <div className="form-grid-modal animated-fade">
-                    <div className="form-group-modal full-width">
-                      <label>Alleged Violator Name / Officer</label>
-                      <input
-                        type="text"
-                        value={reportForm.violatorName}
-                        onChange={(e) => setReportForm({ ...reportForm, violatorName: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="form-group-modal full-width">
-                      <label>Violator Station / Agency / Office</label>
-                      <input
-                        type="text"
-                        value={reportForm.violatorOffice}
-                        onChange={(e) => setReportForm({ ...reportForm, violatorOffice: e.target.value })}
-                        required
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* SECTION 4: Rights Category */}
-                {activeFormTab === 'category' && (
-                  <div className="form-grid-modal animated-fade">
-                    <div className="form-group-modal full-width">
-                      <label>Primary Rights Category</label>
-                      <select
-                        value={reportForm.category}
-                        onChange={(e) => setReportForm({ ...reportForm, category: e.target.value })}
-                      >
-                        <option value="Civil & Political Rights">Civil & Political Rights</option>
-                        <option value="Economic & Social Rights">Economic & Social Rights</option>
-                        <option value="Property Rights">Property Rights</option>
-                        <option value="Health & Well-being">Health & Well-being</option>
-                        <option value="Women & Children Rights">Women & Children Rights</option>
-                      </select>
-                    </div>
-                  </div>
-                )}
-
-                {/* Modal Footer Actions */}
-                <div className="review-modal-footer">
-                  <button
-                    type="button"
-                    className="btn-modal-cancel"
-                    onClick={handleCloseVoiceModal}
-                  >
-                    Cancel
-                  </button>
-
-                  <button
-                    type="submit"
-                    className="btn-modal-submit"
-                  >
-                    <Send size={16} />
-                    <span>Submit Complaint</span>
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
+      {/* Complaint Modal (Triggered by Orb) */}
+      <ComplaintModal
+        open={isVoiceModalOpen}
+        onClose={() => setIsVoiceModalOpen(false)}
+        onSubmitComplaint={(formData) => {
+          const newId = `CMP-${Math.floor(100000 + Math.random() * 900000)}`;
+          const formattedDate = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          const categoryLabels = {
+            discrimination: 'Discrimination & Harassment',
+            police_brutality: 'Law Enforcement Conduct',
+            labor_rights: 'Labor & Workplace Rights',
+            gender_violence: 'Gender-Based Violence',
+            property_rights: 'Property & Land Rights',
+            other: 'Other Rights Violations',
+          };
+          const catLabel = categoryLabels[formData.category] || formData.category || 'Human Rights Violation';
+          
+          const newCase = {
+            id: newId,
+            title: formData.subject || `${catLabel} Incident`,
+            subject: formData.subject || `${catLabel} Incident`,
+            description: formData.description,
+            category: catLabel,
+            date: formData.incidentDate || formattedDate,
+            dateFiled: formattedDate,
+            status: 'Under Investigation',
+            agency: formData.violatorOrganization || formData.violatorName || 'Alleged Violator',
+            currentStageIndex: 0,
+            leadOfficer: 'Duty Investigator',
+            department: `NHRC ${catLabel} Directorate`,
+            victim: {
+              name: formData.victimName,
+              phone: formData.victimPhone,
+              email: formData.victimEmail,
+              gender: formData.victimGender,
+              address: formData.victimAddress
+            },
+            violator: {
+              name: formData.violatorName,
+              phone: formData.violatorPhone,
+              agency: formData.violatorOrganization,
+              address: formData.violatorAddress
+            }
+          };
+          setComplaintsList((prev) => [newCase, ...prev]);
+          try {
+            const existing = localStorage.getItem('hrat_user_complaints');
+            const parsed = existing ? JSON.parse(existing) : [];
+            localStorage.setItem('hrat_user_complaints', JSON.stringify([newCase, ...parsed]));
+          } catch (e) {
+            console.error(e);
+          }
+          setToastMessage(`Complaint ${newId} submitted successfully!`);
+          setTimeout(() => setToastMessage(''), 4500);
+        }}
+      />
 
       {/* ── MOBILE BOTTOM NAV BAR ── */}
       <MobileBottomNav

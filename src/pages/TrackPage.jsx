@@ -47,6 +47,7 @@ import {
 import '../styles/style.css';
 import MobileBottomNav from '../components/MobileBottomNav';
 import MakeComplaintModal from '../components/modals/MakeComplaintModal';
+import ComplaintWizardForm from '../components/forms/ComplaintWizardForm';
 
 // Initial sample cases
 const sampleCasesData = [
@@ -1224,15 +1225,21 @@ export default function TrackPage() {
       {/* MAKE A COMPLAINT MODAL */}
       <MakeComplaintModal
         open={isMakeComplaintModalOpen}
-        onClose={(newCase) => {
-          setIsMakeComplaintModalOpen(false);
-          if (newCase && newCase.id) {
-            setCasesList(prev => [newCase, ...prev]);
-            setToastMessage(`Complaint ${newCase.id} submitted successfully!`);
-            setTimeout(() => setToastMessage(''), 4500);
-          }
-        }}
-      />
+        onClose={() => setIsMakeComplaintModalOpen(false)}
+        title="Make a Complaint"
+        subtitle="Fill in the details below to submit a complaint."
+      >
+        <ComplaintWizardForm
+          onComplete={(newCase) => {
+            setIsMakeComplaintModalOpen(false);
+            if (newCase && newCase.id) {
+              setCasesList(prev => [newCase, ...prev]);
+              setToastMessage(`Complaint ${newCase.id} submitted successfully!`);
+              setTimeout(() => setToastMessage(''), 4500);
+            }
+          }}
+        />
+      </MakeComplaintModal>
 
       {/* ADD MORE DETAILS MODAL */}
       {isEditModalOpen && editingCase && (
